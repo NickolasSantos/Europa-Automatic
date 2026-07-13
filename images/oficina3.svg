@@ -1,0 +1,21 @@
+<svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg3" cx="30%" cy="80%" r="90%">
+      <stop offset="0%" stop-color="#2a2205"/>
+      <stop offset="55%" stop-color="#121212"/>
+      <stop offset="100%" stop-color="#0b0b0b"/>
+    </radialGradient>
+    <linearGradient id="ic3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffdd33"/>
+      <stop offset="100%" stop-color="#f5c400"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="440" fill="url(#bg3)"/>
+  <rect x="1" y="1" width="638" height="438" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2"/>
+  <circle cx="320" cy="170" r="66" fill="url(#ic3)" opacity="0.14"/>
+  <g transform="translate(320,170)" stroke="url(#ic3)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M-6 -34 22 -6l-8 8 28 28c4 4 4 10 0 14s-10 4-14 0l-28-28-8 8-28-28c-6-6-6-16 0-22s16-6 22 0z"/>
+  </g>
+  <text x="320" y="300" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" fill="#f2f2f2">Serviços em andamento</text>
+  <text x="320" y="336" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#bdbdbd">Europa Automatic — foto em breve</text>
+</svg>

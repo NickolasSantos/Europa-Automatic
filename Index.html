@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Europa Automatic | Câmbios Automáticos em Osasco</title>
+  <meta name="description" content="Oficina mecânica especializada em câmbios automáticos. Diagnóstico, troca de óleo, manutenção e reparo com qualidade e garantia." />
+
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --card:#121212;
+      --yellow:#f5c400;
+      --yellow2:#ffdd33;
+      --text:#f2f2f2;
+      --muted:#bdbdbd;
+      --border:rgba(255,255,255,.08);
+      --shadow: 0 14px 40px rgba(0,0,0,.45);
+      --radius:18px;
+    }
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 30% -10%, rgba(245,196,0,.22), transparent 55%),
+                  radial-gradient(900px 500px at 100% 0%, rgba(245,196,0,.14), transparent 50%),
+                  var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px, 92vw); margin:0 auto;}
+
+    .topbar{
+      background: rgba(0,0,0,.55);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .topbar .inner{
+      display:flex; gap:14px;
+      align-items:center; justify-content:space-between;
+      padding:10px 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .topbar .left, .topbar .right{display:flex; gap:14px; align-items:center; flex-wrap:wrap;}
+    .pill{
+      display:flex; align-items:center; gap:8px;
+      border:1px solid var(--border);
+      padding:7px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.02);
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: var(--yellow);
+      box-shadow:0 0 18px rgba(245,196,0,.6);
+    }
+
+    header{
+      position: sticky;
+      top:0;
+      z-index:50;
+      border-bottom:1px solid var(--border);
+      background: rgba(10,10,10,.6);
+      backdrop-filter: blur(12px);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800;
+      letter-spacing:.4px;
+    }
+    .logo{
+      width:42px;height:42px;border-radius:14px;
+      background:
+        radial-gradient(circle at 30% 30%, var(--yellow2), var(--yellow)),
+        linear-gradient(135deg, rgba(255,255,255,.15), rgba(255,255,255,0));
+      display:grid; place-items:center;
+      box-shadow: 0 0 0 1px rgba(245,196,0,.35), 0 12px 30px rgba(245,196,0,.18);
+    }
+    .logo svg{width:24px;height:24px}
+    .menu{
+      display:flex; gap:18px; align-items:center;
+      font-weight:600;
+      color:#e6e6e6;
+    }
+    .menu a{
+      opacity:.9;
+      padding:8px 10px;
+      border-radius:12px;
+    }
+    .menu a:hover{
+      background: rgba(255,255,255,.04);
+      opacity:1;
+    }
+    .cta{
+      display:flex; gap:10px; align-items:center;
+    }
+    .btn{
+      cursor:pointer;
+      border:none;
+      border-radius:999px;
+      padding:11px 14px;
+      font-weight:800;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      transition:.18s ease;
+      box-shadow: 0 14px 35px rgba(0,0,0,.35);
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--yellow2), var(--yellow));
+      color:#121212;
+    }
+    .btn-primary:hover{transform: translateY(-1px);}
+    .btn-ghost{
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover{background: rgba(255,255,255,.06);}
+
+    .hamburger{
+      display:none;
+      width:42px;height:42px;border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      cursor:pointer;
+    }
+    .mobile-menu{
+      display:none;
+      padding:10px 0 16px;
+    }
+    .mobile-menu a{
+      display:block;
+      padding:12px 12px;
+      border-radius:14px;
+      background: rgba(255,255,255,.02);
+      border: 1px solid var(--border);
+      margin-top:10px;
+      font-weight:700;
+    }
+
+    .hero{
+      padding:64px 0 38px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 26px;
+      align-items:stretch;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(245,196,0,.1);
+      border: 1px solid rgba(245,196,0,.25);
+      color: var(--yellow2);
+      font-weight:800;
+      width: fit-content;
+    }
+    h1{
+      margin:14px 0 8px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height:1.05;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.55;
+      margin: 12px 0 18px;
+      max-width: 58ch;
+    }
+    .hero-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+    .info-row{
+      margin-top:18px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .info-row span{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.02);
+    }
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:20px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-60px -60px auto auto;
+      width:220px;height:220px;border-radius:50%;
+      background: radial-gradient(circle, rgba(245,196,0,.35), transparent 60%);
+      transform: rotate(25deg);
+    }
+    .hero-card h3{margin:0;font-size:16px;color:#fff;letter-spacing:.2px;}
+    .hero-card p{margin:8px 0 0;color:var(--muted);line-height:1.55;font-size:14px;}
+    .checks{margin-top:14px;display:grid;gap:10px;}
+    .check{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px 12px;
+      border-radius:16px;
+      background: rgba(0,0,0,.25);
+      border: 1px solid var(--border);
+    }
+    .check svg{flex:0 0 auto; margin-top:2px}
+    .check b{display:block; font-size:14px}
+    .check small{color:var(--muted); display:block; margin-top:2px; line-height:1.3}
+
+    section{padding:50px 0;}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:16px; flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    .section-title h2{margin:0;font-size:24px;letter-spacing:-.3px;}
+    .section-title p{margin:0;color:var(--muted);max-width: 62ch;line-height:1.5;}
+
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .card{
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.35);
+      transition:.18s ease;
+    }
+    .card:hover{transform: translateY(-2px);border-color: rgba(245,196,0,.25);}
+    .icon{
+      width:44px;height:44px;border-radius:16px;
+      display:grid; place-items:center;
+      background: rgba(245,196,0,.12);
+      border:1px solid rgba(245,196,0,.25);
+      margin-bottom:12px;
+    }
+    .card h3{margin:0 0 6px;font-size:16px}
+    .card p{margin:0;color:var(--muted);line-height:1.5;font-size:14px}
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .photo{
+      border-radius: var(--radius);
+      overflow:hidden;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      cursor:pointer;
+      transition:.18s ease;
+      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+      position:relative;
+    }
+    .photo:hover{transform: translateY(-2px);border-color: rgba(245,196,0,.25);}
+    .photo img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      display:block;
+    }
+    .photo .label{
+      position:absolute;
+      left:10px;
+      bottom:10px;
+      padding:8px 10px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:12px;
+      color:#111;
+      background: linear-gradient(135deg, var(--yellow2), var(--yellow));
+      border: 1px solid rgba(0,0,0,.15);
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.75);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index: 9999;
+    }
+    .modal.active{display:flex;}
+    .modal-content{
+      width:min(980px, 96vw);
+      background: rgba(18,18,18,.92);
+      border:1px solid var(--border);
+      border-radius: 22px;
+      overflow:hidden;
+      box-shadow: 0 30px 90px rgba(0,0,0,.7);
+      position:relative;
+    }
+    .modal-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:14px 14px;
+      border-bottom:1px solid var(--border);
+    }
+    .modal-header b{font-size:14px}
+    .modal-close{
+      cursor:pointer;
+      border:none;
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding:10px 12px;
+      border-radius: 14px;
+      font-weight:900;
+    }
+    .modal-img{
+      width:100%;
+      height:520px;
+      object-fit:cover;
+      display:block;
+    }
+
+    .about{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+    }
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    .contact .card{position:relative; overflow:hidden;}
+    .contact .card:before{
+      content:"";
+      position:absolute; inset:auto -70px -70px auto;
+      width:220px;height:220px;border-radius:50%;
+      background: radial-gradient(circle, rgba(245,196,0,.25), transparent 60%);
+      pointer-events:none;
+    }
+    .contact-list{display:grid; gap:10px; margin-top:12px;}
+    .contact-item{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      padding:12px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.25);
+    }
+    .contact-item div{display:flex; gap:10px; align-items:center;}
+    .contact-item small{color:var(--muted)}
+    .mini-btn{
+      padding:10px 12px;
+      border-radius:999px;
+      font-weight:800;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      cursor:pointer;
+      white-space:nowrap;
+    }
+
+    iframe{
+      width:100%;
+      height:320px;
+      border:0;
+      border-radius: var(--radius);
+    }
+
+    footer{
+      padding:26px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .footer-grid{
+      display:flex; justify-content:space-between; align-items:flex-start;
+      gap:16px; flex-wrap:wrap;
+    }
+    .footer-grid b{color:#fff}
+    .footer-links{display:flex; gap:14px; flex-wrap:wrap;}
+    .footer-links a:hover{color: var(--yellow2);}
+
+    .whats{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 999;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      background: linear-gradient(135deg, var(--yellow2), var(--yellow));
+      color:#111;
+      padding:12px 14px;
+      border-radius:999px;
+      font-weight:900;
+      box-shadow: 0 20px 45px rgba(0,0,0,.45);
+      border: 1px solid rgba(0,0,0,.2);
+    }
+
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr;}
+      .grid-3{grid-template-columns:1fr;}
+      .gallery-grid{grid-template-columns:1fr;}
+      .about{grid-template-columns:1fr;}
+      .contact{grid-template-columns:1fr;}
+      .menu{display:none;}
+      .hamburger{display:grid; place-items:center;}
+    }
+    
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container">
+      <div class="inner">
+        <div class="left">
+          <div class="pill"><span class="dot"></span> Europa Automatic</div>
+          <div class="pill">📍 <span id="city"></span></div>
+        </div>
+        <div class="right">
+          <div class="pill">📞 <span id="phoneText">(11) 96247-1451</span></div>
+          <div class="pill">📸 <span id="instaText">@europa.automatic</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#inicio">
+          <div class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M6 16c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4V9c0-1.7-1.3-3-3-3h-1l-1-2H9L8 6H7C5.3 6 4 7.3 4 9v7c0 2.2 1.8 4 4 4" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+              <path d="M9 13h6" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:14px;opacity:.85;font-weight:800">Europa Automatic</div>
+            <div style="font-size:12px;color:var(--muted);font-weight:700">Câmbios Automáticos</div>
+          </div>
+        </a>
+
+        <nav class="menu" aria-label="Menu principal">
+          <a href="#servicos">Serviços</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#localizacao">Localização</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <div class="cta">
+          <button class="btn btn-ghost hamburger" id="hamburger" aria-label="Abrir menu">☰</button>
+          <a class="btn btn-primary" id="btnWhats" href="#" target="_blank" rel="noopener">
+            WhatsApp ⚡
+          </a>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#servicos" onclick="toggleMenu(false)">Serviços</a>
+        <a href="#galeria" onclick="toggleMenu(false)">Galeria</a>
+        <a href="#localizacao" onclick="toggleMenu(false)">Localização</a>
+        <a href="#contato" onclick="toggleMenu(false)">Contato</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="badge">⭐ Especialista em Câmbios Automáticos</div>
+          <h1>Oficina especializada em câmbio automático!</h1>
+          <p class="sub">
+            Diagnóstico, troca de óleo, manutenção preventiva e reparos com atendimento rápido e transparente.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="btnWhats2" href="#" target="_blank" rel="noopener">
+              Falar no WhatsApp
+            </a>
+            <a class="btn btn-ghost" href="#galeria">Ver galeria</a>
+            
+          </div>
+
+          <div class="info-row">
+            <span>🕒 Seg a Sex: 08h às 18h</span>
+            <span>🛡️ Serviço com garantia</span>
+          
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>Atendimento rápido e profissional</h3>
+          <p>Seu carro com segurança e transparência do início ao fim.</p>
+
+          <div class="checks">
+            <div class="check">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M20 6L9 17l-5-5" stroke="var(--yellow2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <b>Diagnóstico preciso</b>
+                <small>Identificação correta do problema antes de mexer.</small>
+              </div>
+            </div>
+
+            <div class="check">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M20 6L9 17l-5-5" stroke="var(--yellow2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <b>Troca de óleo correta</b>
+                <small>Procedimento seguro e fluído correto.</small>
+              </div>
+            </div>
+
+            <div class="check">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M20 6L9 17l-5-5" stroke="var(--yellow2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <b>WhatsApp direto</b>
+                <small>Atendimento rápido e orçamento sem enrolação.</small>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <section id="servicos">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Serviços</h2>
+          <p>Especializado em manutenção e reparo de câmbios automáticos.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">⚙️</div>
+          <h3>Diagnóstico completo</h3>
+          <p>Teste e avaliação completa do sistema do câmbio.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🛢️</div>
+          <h3>Troca de óleo do câmbio</h3>
+          <p>Troca correta com procedimento seguro.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🔧</div>
+          <h3>Reparos e manutenção</h3>
+          <p>Manutenção especializada para resolver o problema de verdade.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria">
+  <div class="container">
+    <div class="section-title">
+      <div>
+        <h2>Galeria</h2>
+        <p>Fotos reais da oficina Europa Automatic e serviços realizados.</p>
+      </div>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="photo" data-title="Área interna da oficina" data-img="images/oficina1.svg">
+        <img src="images/oficina1.svg" alt="Área interna da oficina">
+        <div class="label">Oficina</div>
+      </div>
+
+      <div class="photo" data-title="Veículos em diagnóstico" data-img="images/oficina2.svg">
+        <img src="images/oficina2.svg" alt="Veículos em diagnóstico">
+        <div class="label">Diagnóstico</div>
+      </div>
+
+      <div class="photo" data-title="Serviços em andamento" data-img="images/oficina3.svg">
+        <img src="images/oficina3.svg" alt="Serviços em andamento">
+        <div class="label">Serviço</div>
+      </div>
+
+      <div class="photo" data-title="Fachada da oficina" data-img="images/fachada1.svg">
+        <img src="images/fachada1.svg" alt="Fachada da oficina">
+        <div class="label">Fachada</div>
+      </div>
+
+      <div class="photo" data-title="Entrada da Europa Automatic" data-img="images/fachada2.svg">
+        <img src="images/fachada2.svg" alt="Entrada da oficina">
+        <div class="label">Entrada</div>
+      </div>
+
+      <div class="photo" data-title="Clientes atendidos" data-img="images/fachada3.svg">
+        <img src="images/fachada3.svg" alt="Clientes atendidos">
+        <div class="label">Clientes</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="avaliacoes">
+  <div class="container">
+    <div class="section-title">
+      <div>
+        <h2>Avaliações do Google</h2>
+        <p>Comentários reais dos clientes da Europa Automatic.</p>
+      </div>
+    </div>
+
+    <div class="card" style="padding:20px">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <div>
+          <b id="gName">Carregando...</b><br />
+          <small id="gMeta" style="color:var(--muted)">Buscando avaliações…</small>
+        </div>
+
+        <span id="gStars">⭐⭐⭐⭐⭐</span>
+      </div>
+
+      <p id="gText" style="margin-top:10px; color:var(--muted); line-height:1.6;">
+        Aguarde...
+      </p>
+
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="mini-btn" onclick="prevGReview()">⬅ Anterior</button>
+        <button class="mini-btn" onclick="nextGReview()">Próximo ➡</button>
+
+        <a class="mini-btn" target="_blank"
+           href="https://www.google.com/maps/search/?api=1&query=Europa+Automatic+Osasco">
+          Ver no Google ⭐
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+  <section id="localizacao">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Localização</h2>
+          <p>Venha até a oficina ou trace rota com 1 clique.</p>
+        </div>
+      </div>
+
+      <div class="contact">
+        <div class="card">
+          <h3>📍 Endereço</h3>
+          <p style="color:var(--muted);margin-top:6px">
+            <span id="addressText">R. João Ribeiro de Barros, 67 - Jaguaribe, Osasco - SP</span>
+          </p>
+
+          <div style="margin-top:14px">
+            <iframe
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=R.%20Jo%C3%A3o%20Ribeiro%20de%20Barros,%2067%20-%20Jaguaribe,%20Osasco%20-%20SP&output=embed">
+            </iframe>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn btn-primary" id="btnRoute" href="#" target="_blank" rel="noopener">
+              Traçar rota 🧭
+            </a>
+            <a class="btn btn-ghost" href="#contato">
+              Ir para contato
+            </a>
+          </div>
+        </div>
+
+        <div class="card" id="contato">
+          <h3>Contato</h3>
+          <p style="color:var(--muted);margin-top:6px">
+            Atendimento direto pelo WhatsApp.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <div>
+                <span>📞</span>
+                <div>
+                  <b>Telefone / WhatsApp</b>
+                  <small id="phoneSmall">11 91500-8233</small>
+                </div>
+              </div>
+              <a class="mini-btn" href="tel:+5511915008233">Ligar</a>
+            </div>
+
+            <div class="contact-item">
+              <div>
+                <span>💬</span>
+                <div>
+                  <b>WhatsApp</b>
+                  <small>Orçamento rápido</small>
+                </div>
+              </div>
+              <a class="mini-btn" id="btnWhats3" href="#" target="_blank" rel="noopener">Abrir</a>
+            </div>
+
+            <div class="contact-item">
+              <div>
+                <span>📸</span>
+                <div>
+                  <b>Instagram</b>
+                  <small>@europa.automatic</small>
+                </div>
+              </div>
+              <a class="mini-btn" href="https://www.instagram.com/europa.automatic" target="_blank" rel="noopener">Abrir</a>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; color:var(--muted); font-size:13px; line-height:1.4">
+            <b style="color:#fff">Mensagem recomendada:</b> “Meu carro é ___, ano ___, e está com ___ no câmbio.”
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <b>Europa Automatic</b><br/>
+          <span style="display:inline-block;margin-top:8px">
+            Câmbios Automáticos • Osasco - SP
+          </span>
+        </div>
+        <div class="footer-links">
+          <a href="#inicio">Início</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#localizacao">Localização</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </div>
+
+      <div style="margin-top:16px; font-size:13px">
+        © <span id="year"></span> - Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <a class="whats" id="whatsFloat" href="#" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">
+    WhatsApp 
+  </a>
+
+  <div class="modal" id="modal">
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <b id="modalTitle">Foto</b>
+        <button class="modal-close" id="modalClose">Fechar ✖</button>
+      </div>
+      <img class="modal-img" id="modalImg" src="" alt="Foto ampliada" />
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      cidade: "Osasco - SP",
+      telefone: "(11) 91500-8233",
+      telefoneLink: "+5511915008233",
+      instagram: "@europa.automatic",
+      instagramLink: "https://www.instagram.com/europa.automatic",
+      endereco: "R. João Ribeiro de Barros, 67 - Jaguaribe, Osasco - SP, 06050-240",
+
+      whatsappLink:
+        "https://wa.me/551915008233?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20c%C3%A2mbio%20autom%C3%A1tico.%20Meu%20carro%20%C3%A9%20____%20(ano%20____)%20e%20est%C3%A1%20com%20____.",
+
+      routeLink:
+        "https://www.google.com/maps/dir/?api=1&destination=R.%20Jo%C3%A3o%20Ribeiro%20de%20Barros%2C%2067%20-%20Jaguaribe%2C%20Osasco%20-%20SP%2C%2006050-240"
+    };
+
+    document.getElementById("city").textContent = CONFIG.cidade;
+    document.getElementById("phoneText").textContent = CONFIG.telefone;
+    document.getElementById("phoneSmall").textContent = CONFIG.telefone;
+    document.getElementById("instaText").textContent = CONFIG.instagram;
+    document.getElementById("addressText").textContent = CONFIG.endereco;
+
+    document.getElementById("btnWhats").href = CONFIG.whatsappLink;
+    document.getElementById("btnWhats2").href = CONFIG.whatsappLink;
+    document.getElementById("btnWhats3").href = CONFIG.whatsappLink;
+    document.getElementById("whatsFloat").href = CONFIG.whatsappLink;
+
+    document.getElementById("btnRoute").href = CONFIG.routeLink;
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const hamburger = document.getElementById("hamburger");
+    const mobileMenu = document.getElementById("mobileMenu");
+    function toggleMenu(force){
+      const isOpen = mobileMenu.style.display === "block";
+      const next = (typeof force === "boolean") ? force : !isOpen;
+      mobileMenu.style.display = next ? "block" : "none";
+    }
+    hamburger.addEventListener("click", () => toggleMenu());
+
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalClose = document.getElementById("modalClose");
+
+    function openModal(title, img){
+      modalTitle.textContent = title || "Foto";
+      modalImg.src = img;
+      modal.classList.add("active");
+    }
+    function closeModal(){
+      modal.classList.remove("active");
+      modalImg.src = "";
+    }
+
+    document.querySelectorAll(".photo").forEach((el) => {
+      el.addEventListener("click", () => {
+        openModal(el.dataset.title, el.dataset.img);
+      });
+    });
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if(e.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape") closeModal();
+    });
+    // ======== GOOGLE REVIEWS (via proxy /api/reviews) ========
+let gReviews = [];
+let gReviewIndex = 0;
+
+function formatStars(rating){
+  const full = Math.round(rating);
+  return "⭐".repeat(full) + "☆".repeat(5 - full);
+}
+
+function renderGReview(){
+  const nameEl = document.getElementById("gName");
+  const metaEl = document.getElementById("gMeta");
+  const textEl = document.getElementById("gText");
+  const starsEl = document.getElementById("gStars");
+
+  if(!gReviews.length){
+    nameEl.textContent = "Sem avaliações para mostrar";
+    metaEl.textContent = "Nenhuma avaliação encontrada no momento.";
+    textEl.textContent = "";
+    starsEl.textContent = "☆☆☆☆☆";
+    return;
+  }
+
+  const r = gReviews[gReviewIndex];
+  const time = r.relative_time_description ? ` • ${r.relative_time_description}` : "";
+
+  nameEl.textContent = r.author_name || "Cliente";
+  metaEl.textContent = `Google${time}`;
+  textEl.textContent = "“" + (r.text || "Avaliação sem texto.") + "”";
+  starsEl.textContent = formatStars(r.rating || 5);
+}
+
+function nextGReview(){
+  if(!gReviews.length) return;
+  gReviewIndex = (gReviewIndex + 1) % gReviews.length;
+  renderGReview();
+}
+
+function prevGReview(){
+  if(!gReviews.length) return;
+  gReviewIndex = (gReviewIndex - 1 + gReviews.length) % gReviews.length;
+  renderGReview();
+}
+
+async function loadGoogleReviews(){
+  try{
+    const res = await fetch("/api/reviews");
+    const data = await res.json();
+
+    if(data.status !== "OK"){
+      throw new Error(data.status || "Erro ao carregar avaliações");
+    }
+
+    gReviews = (data.result.reviews || []).filter(r => r.text && r.text.trim().length > 0);
+    gReviewIndex = 0;
+    renderGReview();
+
+    setInterval(nextGReview, 6000);
+
+  } catch (err){
+    console.error(err);
+    document.getElementById("gName").textContent = "Não foi possível carregar as avaliações";
+    document.getElementById("gText").textContent = "Tente novamente mais tarde.";
+    document.getElementById("gStars").textContent = "☆☆☆☆☆";
+    document.getElementById("gMeta").textContent = "— Google";
+  }
+}
+
+loadGoogleReviews();
+
+  </script>
+</body>
+</html>

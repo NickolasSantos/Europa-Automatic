@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m http.server 8791)",
+      "Bash(python -m http.server 8792 --bind 127.0.0.1)",
+      "Bash(where vercel *)",
+      "Bash(where npm *)",
+      "Bash(where node *)",
+      "Bash(where git *)",
+      "Bash(git --version)",
+      "Bash(vercel --version)",
+      "Bash(npm --version)",
+      "Bash(gh --version)"
+    ]
+  }
+}
